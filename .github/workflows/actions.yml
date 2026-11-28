@@ -1,8 +1,7 @@
 name: Run Makefile to produce the sea-level data
 
 on:
-  schedule:
-    - cron: '0 0 1 * *'
+  # Frozen snapshot: schedule and push triggers removed; manual runs only.
   workflow_dispatch:
 
 permissions:
