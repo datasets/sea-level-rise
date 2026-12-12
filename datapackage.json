@@ -1,7 +1,7 @@
 {
   "name": "sea-level-rise",
-  "title": "Global Average Absolute Sea Level Change, 1880-2014",
-  "description": "This data contains cumulative changes in sea level for the world’s oceans since 1880, based on a combination of long-term tide gauge measurements and recent satellite measurements.",
+  "title": "Global sea level rise since 1880",
+  "description": "The world's oceans have risen about 10 inches (26 cm) since 1880, and since 1993 they have risen more than twice as fast as before. Global average sea level from tide gauges and satellites, from the US EPA (using CSIRO and NOAA data), plus CSIRO's own reconstructions.",
   "homepage": "http://www3.epa.gov/climatechange/science/indicators/oceans/sea-level.html",
   "licenses": [
     {
@@ -162,17 +162,126 @@
   "views": [
     {
       "name": "graph",
+      "title": "The sea has risen about 10 inches since 1880, and twice as fast since the 1990s",
+      "description": "Global average sea level, change since 1880 in inches. Tide-gauge record from CSIRO to 2013 (black) and satellite record from NOAA from 1993 (grey).",
       "resources": [
         "epa-sea-level"
       ],
-      "specType": "simple",
+      "specType": "vega-lite",
       "spec": {
-        "group": "Year",
-        "series": [
-          "CSIRO Adjusted Sea Level",
-          "NOAA Adjusted Sea Level"
-        ],
-        "type": "line"
+        "width": "container",
+        "height": 380,
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum['CSIRO Adjusted Sea Level']) && datum['CSIRO Adjusted Sea Level'] !== ''"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "CSIRO Adjusted Sea Level",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Rise since 1880 (inches)"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "Year",
+                  "type": "temporal",
+                  "format": "%Y",
+                  "title": "Year"
+                },
+                {
+                  "field": "CSIRO Adjusted Sea Level",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Tide gauges (inches)"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum['NOAA Adjusted Sea Level']) && datum['NOAA Adjusted Sea Level'] !== ''"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "y": {
+                "field": "NOAA Adjusted Sea Level",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Rise since 1880 (inches)"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "Year",
+                  "type": "temporal",
+                  "format": "%Y",
+                  "title": "Year"
+                },
+                {
+                  "field": "NOAA Adjusted Sea Level",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Satellites (inches)"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "Year": "1940",
+                  "v": 4.6,
+                  "label": "Tide gauges"
+                },
+                {
+                  "Year": "2023",
+                  "v": 10.9,
+                  "label": "Satellites: 10.2 in 2023"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
       }
     }
   ],
