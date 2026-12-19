@@ -4,7 +4,11 @@ Global average absolute sea level change since 1880 (EPA series to 2023), from t
 
 This data contains "cumulative changes in sea level for the world’s oceans since 1880, based on a combination of long-term tide gauge measurements and recent satellite measurements. It shows average absolute sea level change, which refers to the height of the ocean surface, regardless of whether nearby land is rising or falling. Satellite data are based solely on measured sea level, while the long-term tide gauge data include a small correction factor because the size and shape of the oceans are changing slowly over time. (On average, the ocean floor has been gradually sinking since the last Ice Age peak, 20,000 years ago.)"
 
-**No longer updated:** this is a frozen snapshot (captured 2024-10-08). The US EPA removed its Climate Change Indicators pages and the CSIRO FTP server refuses connections from GitHub Actions, so the monthly refresh was stopped.
+## Satellite record since 1993
+
+Satellites measure global sea level directly. NOAA's satellite series shows the global mean 103 mm (about 10 cm) higher in 2024 than in 1993, a trend of 3.2 mm a year, and the rise is speeding up: the trend was about 2.7 mm a year over 1993-2003 and 3.9 mm a year over 2014-2024. Two files hold it: `data/satellite-gmsl.csv`, one estimate about every 10 days from December 1992 to February 2025, merged from the TOPEX/Poseidon, Jason-1, Jason-2, Jason-3 and Sentinel-6MF missions (each used until its successor's record starts), and `data/satellite-gmsl-annual.csv`, the calendar-year means for 1993-2024. Values are millimetres relative to NOAA's reference, over the oceans between 66°S and 66°N, with the annual (seasonal) cycle removed and no glacial isostatic adjustment, so they are not on the same baseline as the EPA and CSIRO series below. Source: [NOAA Laboratory for Satellite Altimetry](https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/), retrieved 19 December 2026 (frozen snapshot; the source file is in `archive/`, rebuilt with `python3 scripts/satellite.py`). Altimetry data are provided by NOAA Laboratory for Satellite Altimetry; a work of the US federal government, in the public domain in the US.
+
+**No longer updated:** the EPA and CSIRO series are a frozen snapshot (captured 2024-10-08); the satellite series was added on 19 December 2026. The US EPA removed its Climate Change Indicators pages and the CSIRO FTP server refuses connections from GitHub Actions, so the monthly refresh was stopped.
 
 ## Data
 

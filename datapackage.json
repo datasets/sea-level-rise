@@ -1,7 +1,7 @@
 {
   "name": "sea-level-rise",
   "title": "Global sea level rise since 1880",
-  "description": "The world's oceans have risen about 10 inches (26 cm) since 1880, and since 1993 they have risen more than twice as fast as before. Global average sea level from tide gauges and satellites, from the US EPA (using CSIRO and NOAA data), plus CSIRO's own reconstructions.",
+  "description": "The world's oceans have risen about 10 inches (26 cm) since 1880, and since 1993 they have risen more than twice as fast as before. Global average sea level from tide gauges and satellites, from the US EPA (using CSIRO and NOAA data), plus CSIRO's own reconstructions. Adds NOAA's satellite record of global mean sea level, 1993-2025: about 10 cm higher in 2024 than in 1993.",
   "homepage": "http://www3.epa.gov/climatechange/science/indicators/oceans/sea-level.html",
   "licenses": [
     {
@@ -20,6 +20,11 @@
       "name": "CSIRO (Commonwealth Scientific and Industrial Research Organisation)",
       "path": "http://www.cmar.csiro.au/sealevel/GMSL_SG_2011_up.html",
       "title": "CSIRO (Commonwealth Scientific and Industrial Research Organisation)"
+    },
+    {
+      "title": "NOAA Laboratory for Satellite Altimetry, global mean sea level (66S-66N, annual signals removed), all missions",
+      "path": "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_all_66.csv",
+      "version": "retrieved 2026-12-19; data to 16 February 2025"
     }
   ],
   "resources": [
@@ -157,6 +162,69 @@
           }
         ]
       }
+    },
+    {
+      "name": "satellite-gmsl",
+      "path": "data/satellite-gmsl.csv",
+      "title": "Global mean sea level from satellite altimetry, about every 10 days, 1992-2025 (NOAA)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "decimal_year"
+        ],
+        "fields": [
+          {
+            "name": "decimal_year",
+            "type": "number",
+            "description": "Time of the estimate as a decimal year."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the estimate (from the decimal year)."
+          },
+          {
+            "name": "mission",
+            "type": "string",
+            "description": "Satellite mission: TOPEX/Poseidon, Jason-1, Jason-2, Jason-3 or Sentinel-6MF. Each is used until its successor's record starts."
+          },
+          {
+            "name": "gmsl_mm",
+            "type": "number",
+            "description": "Global mean sea level anomaly over the oceans between 66°S and 66°N, millimetres, annual (seasonal) cycle removed, no glacial isostatic adjustment."
+          }
+        ]
+      }
+    },
+    {
+      "name": "satellite-gmsl-annual",
+      "path": "data/satellite-gmsl-annual.csv",
+      "title": "Global mean sea level from satellite altimetry, annual mean, 1993-2024 (NOAA)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "gmsl_mm",
+            "type": "number",
+            "description": "Mean of that year's satellite estimates, millimetres (same reference as satellite-gmsl)."
+          },
+          {
+            "name": "estimates",
+            "type": "integer",
+            "description": "Number of ~10-day estimates in the year."
+          }
+        ]
+      }
     }
   ],
   "views": [
@@ -278,6 +346,103 @@
               },
               "text": {
                 "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "satellite-annual",
+      "title": "Satellites show global sea level 10 cm higher in 2024 than in 1993, and rising faster",
+      "description": "Global mean sea level from satellite altimetry, annual mean, millimetres, 1993-2024 (NOAA Laboratory for Satellite Altimetry; annual cycle removed).",
+      "resources": [
+        "satellite-gmsl-annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.gmsl_mm)",
+            "as": "mm"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#0369a1",
+              "point": true
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1993,
+                    2024
+                  ]
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 8
+                }
+              },
+              "y": {
+                "field": "mm",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Global mean sea level (mm)"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "mm",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "mm"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#888"
+            },
+            "transform": [
+              {
+                "regression": "mm",
+                "on": "yr"
+              }
+            ],
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "mm",
+                "type": "quantitative"
               }
             }
           }
