@@ -378,8 +378,8 @@
             "mark": {
               "type": "line",
               "strokeWidth": 2,
-              "color": "#0369a1",
-              "point": true
+              "color": "#111827",
+              "point": false
             },
             "encoding": {
               "x": {
