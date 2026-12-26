@@ -66,7 +66,7 @@ All other figures are copyright. Please do not copy without the owner's permissi
 
 ### CSIRO 
 
-> The paper describing this data reconstruction is: Church, J. A. and N.J. White (2011), Sea-level rise from the late 19th to the early 21st Century. Surveys in Geophysics, doi:10.1007/s10712-011-9119-1. This paper is published "Open Access" and is available as a pdf from [here](http://www.springerlink.com/content/h2575k28311g5146/).
+> The paper describing this data reconstruction is: Church, J. A. and N.J. White (2011), Sea-level rise from the late 19th to the early 21st Century. Surveys in Geophysics, doi:10.1007/s10712-011-9119-1. This paper is published "Open Access" and is available as a pdf from [here](https://web.archive.org/web/20121001033457/http://www.springerlink.com:80/content/h2575k28311g5146/) (archived).
 
 
 
