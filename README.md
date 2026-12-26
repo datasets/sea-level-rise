@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/sea-level-rise"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Global average absolute sea level change since 1880 (EPA series to 2023), from the US Environmental Protection Agency using data from CSIRO, 2015; NOAA, 2015.
+Global average absolute sea level change since 1880 (EPA series to 2023), from the US Environmental Protection Agency using data from CSIRO, 2017; NOAA, 2024.
 
 This data contains "cumulative changes in sea level for the world’s oceans since 1880, based on a combination of long-term tide gauge measurements and recent satellite measurements. It shows average absolute sea level change, which refers to the height of the ocean surface, regardless of whether nearby land is rising or falling. Satellite data are based solely on measured sea level, while the long-term tide gauge data include a small correction factor because the size and shape of the oceans are changing slowly over time. (On average, the ocean floor has been gradually sinking since the last Ice Age peak, 20,000 years ago.)"
 
@@ -16,7 +16,7 @@ Satellites measure global sea level directly. NOAA's satellite series shows the 
 
 1. EPA
   * Name: EPA (United States Environmental Protection Agency)
-  * Web: http://www3.epa.gov/climatechange/images/indicator_downloads/sea-level_fig-1.csv
+  * Web: https://www.epa.gov/system/files/other-files/2024-06/sea-level_fig-1.csv
 2. CSIRO
   * Name: CSIRO (Commonwealth Scientific and Industrial Research Organization)
   * Web: http://www.cmar.csiro.au/sealevel/GMSL_SG_2011_up.html
@@ -28,8 +28,6 @@ We estimate the rise in global average sea level from satellite altimeter data f
 ### Further Information
 
 For further information you may visit the following websites:
-
-* [EPA](http://www3.epa.gov/climatechange/science/indicators/oceans/sea-level.html)
 
 * [CSIRO](http://www.cmar.csiro.au/sealevel/sl_data_cmar.html)
 

@@ -2,19 +2,19 @@
   "name": "sea-level-rise",
   "title": "Global sea level rise since 1880",
   "description": "The world's oceans have risen about 10 inches (26 cm) since 1880, and since 1993 they have risen more than twice as fast as before. Global average sea level from tide gauges and satellites, from the US EPA (using CSIRO and NOAA data), plus CSIRO's own reconstructions. Also NOAA's satellite record, 1993-2025: global sea level was about 10 cm higher in 2024 than in 1993.",
-  "homepage": "http://www3.epa.gov/climatechange/science/indicators/oceans/sea-level.html",
+  "homepage": "https://www.epa.gov/system/files/other-files/2024-06/sea-level_fig-1.csv",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
       "path": "http://opendatacommons.org/licenses/pddl/",
-      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+      "title": "Open Data Commons Public Domain Dedication and License v1.0 for this package. CSIRO says its figures are its copyright and free to use if they are not altered, CSIRO is credited and its site is linked where possible: https://www.cmar.csiro.au/sealevel/sl_data_cmar.html"
     }
   ],
   "sources": [
     {
       "name": "EPA (United States Environmental Protection Agency)",
-      "path": "http://www3.epa.gov/climatechange/images/indicator_downloads/sea-level_fig-1.csv",
-      "title": "EPA (United States Environmental Protection Agency)"
+      "path": "https://www.epa.gov/system/files/other-files/2024-06/sea-level_fig-1.csv",
+      "title": "US EPA, Climate Change Indicators: Global Average Absolute Sea Level Change, 1880-2023 (June 2024)"
     },
     {
       "name": "CSIRO (Commonwealth Scientific and Industrial Research Organisation)",
@@ -34,6 +34,7 @@
       "format": "csv",
       "mediatype": "text/csv",
       "schema": {
+        "missingValues": ["", "#N/A"],
         "fields": [
           {
             "name": "Time",
