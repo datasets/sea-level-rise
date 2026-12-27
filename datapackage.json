@@ -1,7 +1,7 @@
 {
   "name": "sea-level-rise",
   "title": "Global sea level rise since 1880",
-  "description": "The world's oceans have risen about 10 inches (26 cm) since 1880, and since 1993 they have risen more than twice as fast as before. Global average sea level from tide gauges and satellites, from the US EPA (using CSIRO and NOAA data), plus CSIRO's own reconstructions. Also NOAA's satellite record, 1993-2025: global sea level was about 10 cm higher in 2024 than in 1993.",
+  "description": "The world's oceans have risen about 10 inches (26 cm) since 1880, and more than a third of that came after 1993. Global average sea level from tide gauges and satellites, from the US EPA (using CSIRO and NOAA data), plus CSIRO's own reconstructions. Also NOAA's satellite record, 1993-2025: global sea level was about 10 cm higher in 2024 than in 1993.",
   "homepage": "https://www.epa.gov/system/files/other-files/2024-06/sea-level_fig-1.csv",
   "licenses": [
     {
